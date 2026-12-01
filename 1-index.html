@@ -19,7 +19,7 @@ select,input[type=range]{background:var(--card);color:var(--tx);border:1px solid
 .small{color:var(--mu);font-size:13px}footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
 </style></head><body>
 <header><h1>🎬 مكتبة موسيقى وستايلات الإيديتات</h1><p>موسيقى مرخّصة بأمان + وصفات الكت والتكست والمؤثرات</p></header>
-<nav><button class="on" data-t="music">الموسيقى</button><button data-t="styles">الستايلات</button><button data-t="rules">القواعد</button></nav>
+<nav><button class="on" data-t="music">الموسيقى</button><button data-t="trend">ترند (أسماء بس)</button><button data-t="styles">الستايلات</button><button data-t="rules">القواعد</button></nav>
 <main>
 <section id="music" class="on">
 <div class="note">كل المسارات هنا CC BY (لازم تكتب اسم الفنان في الكابشن). الموقع بيحط روابط بس، مفيش ملفات صوت منسوخة. اضغط "اسمع" عشان تسمعها على archive.org. التصنيف (mood) من سرعة الـ BPM ونوع الملف، مش من سماع كل مسار. مفيش مسار منهم "ترند" على تيك توك، الترند بتختاره من مكتبة تيك توك جوه التطبيق.</div>
@@ -32,6 +32,11 @@ select,input[type=range]{background:var(--card);color:var(--tx);border:1px solid
 </div>
 <p class="small" id="cnt"></p>
 <div class="grid" id="list"></div>
+</section>
+<section id="trend">
+<div class="note">دي أسماء بس، مفيش ملفات صوت ولا تحميل. اختار الصوت بنفسك من مكتبة تيك توك جوه التطبيق وقت النشر. الأغاني دي محمية بحقوق نشر، فهي مش في الإيديتات اللي بنعملها (إحنا بنستخدم مسارات القسم الأول). الاقتراحات من ChatGPT وMuse ولسه ما اتأكدتش إنها ترند فعلا. ChatGPT نفسه قال إنها "معروفة في عالم الإيديتات" مش ترتيب ترند مؤكد. تأكد من تيك توك Creative Center ← Trends ← Songs.</div>
+<div class="filters"><label>الشخصية<select id="tc"><option value="">الكل</option><option>JJK</option><option>RDR2</option><option>Spider-Man</option></select></label></div>
+<div class="grid" id="tl"></div>
 </section>
 <section id="styles">
 <div class="grid" id="rec"></div>
@@ -75,4 +80,14 @@ $('#list').innerHTML=L.map((t,i)=>`<div class="card"><h3>${t.title}</h3><div cla
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const t=T.find(x=>x.id==b.dataset.c);navigator.clipboard&&navigator.clipboard.writeText(t.credit);b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='انسخ الكريديت',1500)})}
 ['fm','fk','f1','f2','fs'].forEach(i=>$('#'+i).onchange=render);render();
 $('#rec').innerHTML=R.map(r=>`<div class="card recipe"><h3>${r.t}</h3><ul>${r.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const TR=[
+["JJK","SPECIALZ","King Gnu","J-Rock",137,"ChatGPT"],["JJK","Kaikai Kitan","Eve","J-Rock",190,"ChatGPT"],["JJK","METAMORPHOSIS","INTERWORLD","Phonk",140,"ChatGPT + Muse"],["JJK","NEON BLADE","MoonDeity","Phonk",140,"ChatGPT"],["JJK","Murder In My Mind","Kordhell","Phonk",150,"ChatGPT + Muse (140)"],["JJK","RAVE","Dxrk","Phonk",140,"ChatGPT"],["JJK","Montagem Sethron (Alt Version, Slowed)","Sethron","Brazilian phonk, slowed",130,"Muse"],["JJK","SUPERJAVICO (Super Slowed)","Superjavico","Slowed phonk",120,"Muse"],["JJK","Montagem Guerreiro (Slowed)","-","Brazilian phonk, slowed",135,"Muse"],["JJK","Money","Stellar","Hip-hop / trap",140,"Muse (BPM غير مؤكد)"],["JJK","Memory Reboot","VØJ, Narvent","Synthwave",128,"ChatGPT"],["JJK","After Dark","Mr.Kitty","Synthwave",107,"ChatGPT"],
+["RDR2","Unshaken","D'Angelo","Folk / Country",83,"ChatGPT"],["RDR2","That's the Way It Is","Daniel Lanois","Folk / Ambient",92,"ChatGPT"],["RDR2","The Night We Met","Lord Huron","Indie folk",91,"ChatGPT"],["RDR2","Way Down We Go","KALEO","Blues rock",82,"ChatGPT"],["RDR2","House Building Song","David Ferguson","Country",106,"ChatGPT"],["RDR2","MEDUSA (Super Slowed)","-","Slowed phonk",120,"Muse"],["RDR2","Nutshell","Alice in Chains","Grunge ballad",70,"Muse"],["RDR2","After Dark","Mr.Kitty","Synthwave",107,"ChatGPT"],
+["Spider-Man","Sunflower","Post Malone, Swae Lee","Pop / hip-hop",90,"ChatGPT"],["Spider-Man","What's Up Danger","Blackway, Black Caviar","Hip-hop",100,"ChatGPT"],["Spider-Man","METAMORPHOSIS","INTERWORLD","Phonk",140,"ChatGPT + Muse"],["Spider-Man","Murder in My Mind","Kordhell","Drift phonk",140,"Muse"],["Spider-Man","Memory Reboot","VØJ, Narvent","Synthwave",128,"ChatGPT"],["Spider-Man","Sweater Weather","The Neighbourhood","Alternative",124,"ChatGPT"]];
+function rt(){const c=$('#tc').value;$('#tl').innerHTML=TR.filter(r=>!c||r[0]==c).map(r=>`<div class="card"><h3>${r[1]}</h3><div class="meta">${r[2]}</div><div class="tags"><span class="tag b">~${r[4]} BPM</span><span class="tag">${r[0]}</span><span class="tag">${r[3]}</span><span class="tag">مقترح من: ${r[5]}</span><span class="tag">ابحث عنه في تيك توك</span></div></div>`).join('')}
+$('#tc').onchange=rt;rt();
+const R2=[
+{t:"اقتراحات ChatGPT و Muse (مش متجربة)",l:["JJK: هوك عين جوجو في أول 0.5 ثانية، كت 0.3 إلى 0.7 ثانية، فلاش وشيك وزوم، تكست YOU THOUGHT YOU WON? والنهاية GOJO OR SUKUNA?","آرثر: كت 0.7 إلى 1.5 ثانية، حبيبات فيلم وألوان سينمائية وسلو موشن، تكست HE DESERVED BETTER والنهاية BEST CHARACTER IN GAMING?","سبايدرمان: كت 0.2 إلى 0.5 ثانية، velocity وRGB split وفلاش، تكست ONE MASK. MANY LEGENDS. والنهاية PETER OR MILES?","تكست 2 إلى 4 كلمات بس، خط عريض أبيض بحد أسود","آخر لقطة تشبه أول لقطة عشان الفيديو يلف (loop)","ألوان: بارد أزرق لـ JJK ودافي سيبيا لـ RDR2 (Muse)","سلو موشن للقطة الأقوى بس","نصيحة ChatGPT: الصوت المشهور مش بالضرورة المناسب، التوافق بين البيت واللقطة أهم"]}];
+$('#rec').innerHTML+=R2.map(r=>`<div class="card recipe"><h3>${r.t}</h3><ul>${r.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 </script></body></html>
